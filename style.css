@@ -15,12 +15,19 @@
 }
 
 :root {
-  --paper:#f8f8f2;
-  --ink:#263f32;
+  --paper:#f5f6ee;
+  --ink:#2e3b2a;
   --muted:#5c695e;
   --line:#cbd0c4;
   --soft:#eeeee4;
-  --green:#294638;
+  --green:#2e3b2a;
+  --orange-deep:#a44418;
+  --orange:#f76a2e;
+  --sage:#e5e9dc;
+  --peach:#fae9dd;
+  --apricot:#f6dfc8;
+  --section-blend:clamp(144px,16vw,224px);
+  --section-space:clamp(40px,5vw,64px);
   --on-green:#f8f8ed;
   --serif:'Gowun Batang',serif;
   --script:'Great Vibes',cursive;
@@ -88,8 +95,8 @@ button:focus-visible,a:focus-visible,summary:focus-visible,[tabindex]:focus-visi
   outline-offset:5px;
 }
 
-button:active:not(:disabled),.button:active {
-  transform:translateY(1px);
+button:active:not(:disabled),.button:active:not(:disabled) {
+  transform:scale(.98);
 }
 
 [hidden] {
@@ -189,7 +196,9 @@ strong {
   grid-template-columns:1fr 1fr;
   gap:7%;
   padding:48px var(--gutter) 72px;
-  max-width:1600px;
+  max-width:none;
+  padding-inline:max(var(--gutter),calc((100% - 1600px)/2 + var(--gutter)));
+  background:linear-gradient(to bottom,var(--paper),var(--sage));
   margin:auto;
   min-height:min(900px,calc(100svh - 88px));
   align-items:center;
@@ -197,10 +206,11 @@ strong {
 
 .hero-letter {
   text-align:center;
-  animation:arrive 1s var(--ease) both;
 }
 
 .handwriting {
+  mix-blend-mode:multiply;
+  filter:brightness(1.06);
   max-width:540px;
   margin:0 auto 24px;
   aspect-ratio:2;
@@ -271,9 +281,8 @@ strong {
 }
 
 .section {
-  max-width:1440px;
   margin:0 auto;
-  padding:112px var(--gutter);
+  padding:112px max(var(--gutter),calc((100% - 1440px)/2 + var(--gutter)));
 }
 
 .invitation {
@@ -281,7 +290,8 @@ strong {
   grid-template-columns:.9fr 1.1fr;
   gap:8%;
   align-items:center;
-  border-top:1px solid var(--line);
+  --section-from:var(--sage);
+  --section-to:var(--peach);
 }
 
 .invitation-photo img {
@@ -344,7 +354,8 @@ strong {
 }
 
 .information {
-  border-top:1px solid var(--line);
+  --section-from:var(--peach);
+  --section-to:var(--apricot);
   padding-top:80px;
 }
 
@@ -377,7 +388,7 @@ strong {
   font-size:.7em;
   font-style:normal;
   font-weight:400;
-  color:#75816e;
+  color:var(--orange);
   margin:0 8px;
 }
 
@@ -414,15 +425,15 @@ strong {
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  min-height:48px;
-  gap:8px;
-  padding:11px 24px;
-  border:1px solid var(--green);
-  border-radius:2px;
-  font-family:var(--sans);
-  font-size:15px;
-  line-height:1.6;
-  transition:background .2s,transform .2s,color .2s;
+  min-height:52px;
+  gap:12px;
+  padding:13px 24px;
+  border:1px solid transparent;
+  border-radius:999px;
+  font-family:var(--serif);
+  font-size:16px;
+  line-height:1.5;
+  transition:background .2s,border-color .2s,color .2s,transform .15s;
   text-align:center;
 }
 
@@ -431,20 +442,30 @@ strong {
   color:var(--on-green);
 }
 
-.primary:hover {
-  background:#183325;
-  transform:translateY(-2px);
+.primary:hover:not(:disabled) {
+  background:#1f2b1c;
 }
 
 .secondary {
-  background:transparent;
+  background:rgb(248 248 242 / 45%);
   color:var(--ink);
-  border-color:var(--line);
+  border-color:#79806a;
 }
 
-.secondary:hover {
-  background:var(--soft);
-  transform:translateY(-2px);
+.secondary:hover:not(:disabled) {
+  background:var(--paper);
+  border-color:var(--green);
+}
+
+.button svg {
+  flex:none;
+  width:18px;
+  height:18px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.5;
+  stroke-linecap:round;
+  stroke-linejoin:round;
 }
 
 .venue-note {
@@ -535,7 +556,8 @@ details[open] .plus:after {
 }
 
 .story {
-  background:var(--green);
+  --section-from:var(--apricot);
+  --section-to:var(--green);
   color:var(--on-green);
   padding:96px var(--gutter) 0;
 }
@@ -590,7 +612,7 @@ details[open] .plus:after {
   display:block;
   width:8px;
   height:8px;
-  background:#e2e8d6;
+  background:var(--orange);
   border-radius:50%;
   margin:0 auto 20px;
 }
@@ -619,8 +641,18 @@ details[open] .plus:after {
 }
 
 .story-photo {
+  position:relative;
   max-width:1240px;
   margin:0 auto;
+}
+
+/* Blend the upper edge into the story; keep the sides and lower edge clear. */
+.story-photo::after {
+  content:'';
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:linear-gradient(to bottom,var(--green),transparent 20%);
 }
 
 .story-photo img {
@@ -630,6 +662,8 @@ details[open] .plus:after {
 }
 
 .gallery-section {
+  --section-from:var(--green);
+  --section-to:var(--peach);
   padding-top:100px;
   padding-bottom:100px;
 }
@@ -661,16 +695,16 @@ details[open] .plus:after {
   width:48px;
   height:48px;
   padding:0;
-  background:transparent;
-  border:1px solid var(--line);
+  background:rgb(248 248 242 / 55%);
+  border:1px solid #79806a;
   border-radius:50%;
   color:var(--ink);
-  transition:background .2s,transform .2s;
+  transition:background .2s,border-color .2s,color .2s,transform .15s;
 }
 
 .round-button:hover:not(:disabled) {
-  background:var(--soft);
-  transform:translateY(-2px);
+  background:var(--green);
+  color:var(--on-green);
 }
 
 .round-button svg {
@@ -720,7 +754,8 @@ details[open] .plus:after {
 
 .footer {
   padding:72px var(--gutter) 32px;
-  background:var(--soft);
+  --section-from:var(--peach);
+  --section-to:var(--sage);
   text-align:center;
 }
 
@@ -749,7 +784,7 @@ details[open] .plus:after {
 
 dialog {
   color:var(--paper);
-  background:#14251d;
+  background:#20291d;
   border:0;
   padding:24px;
   max-width:1100px;
@@ -796,11 +831,12 @@ body:has(dialog[open]) {
 }
 
 dialog .secondary {
+  background:transparent;
   color:var(--paper);
   border-color:#718072;
 }
 
-dialog .secondary:hover {
+dialog .secondary:hover:not(:disabled) {
   background:var(--green);
 }
 
@@ -839,14 +875,49 @@ dialog .secondary:hover {
   padding:24px;
 }
 
-@keyframes arrive {
+/* Fade on viewport entry without moving content; visible when scripts are unavailable. */
+.fade-in {
+  animation:fade-in 700ms ease-out backwards;
+}
+
+@keyframes fade-in {
   from {
-    opacity:.5;
-    transform:translateY(12px);
+    opacity:.75;
   }
   to {
     opacity:1;
-    transform:none;
+  }
+}
+
+.venue .primary {
+  background:var(--orange-deep);
+  border-color:var(--orange-deep);
+  color:#fff;
+}
+
+.venue .primary:hover {
+  background:#803511;
+}
+
+.monogram {
+  color:var(--orange-deep);
+}
+
+.hero-link {
+  color:var(--orange-deep);
+}
+
+.invitation blockquote {
+  border-color:var(--orange);
+}
+
+.gallery-controls .round-button:not(:disabled) {
+  border-color:var(--green);
+}
+
+@media print {
+  .fade-in {
+    animation:none;
   }
 }
 
@@ -1162,6 +1233,40 @@ dialog .secondary:hover {
     min-width:50px;
     text-align:center;
   }
+}
+
+/* Shorter pauses between the light sections; preserve the darker story entrance. */
+.hero,.invitation,.gallery-section {
+  padding-bottom:clamp(24px,3vw,40px);
+}
+
+.invitation,.information,.footer {
+  --section-blend:clamp(72px,8vw,112px);
+  --section-space:24px;
+}
+
+/* Keep headings on the solid surface, with space after every color transition. */
+.invitation,.information,.story,.gallery-section,.footer {
+  padding-top:calc(var(--section-blend) + var(--section-space));
+  background-color:var(--section-to);
+  background-image:linear-gradient(to bottom,
+    var(--section-from) 0%,
+    color-mix(in srgb,var(--section-from) 96%,var(--section-to)) 12.5%,
+    color-mix(in srgb,var(--section-from) 85%,var(--section-to)) 25%,
+    color-mix(in srgb,var(--section-from) 69%,var(--section-to)) 37.5%,
+    color-mix(in srgb,var(--section-from) 50%,var(--section-to)) 50%,
+    color-mix(in srgb,var(--section-from) 31%,var(--section-to)) 62.5%,
+    color-mix(in srgb,var(--section-from) 15%,var(--section-to)) 75%,
+    color-mix(in srgb,var(--section-from) 4%,var(--section-to)) 87.5%,
+    var(--section-to) 100%);
+  background-size:100% var(--section-blend);
+  background-repeat:no-repeat;
+}
+
+/* The photo ends the story; the gallery follows without another color transition. */
+.gallery-section {
+  padding-top:clamp(32px,4vw,56px);
+  background-image:none;
 }
 
 @media(prefers-reduced-motion:reduce) {

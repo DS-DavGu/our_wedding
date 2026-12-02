@@ -60,6 +60,38 @@ const wedding = {
     }
   });
 
+  // Fade on entry from either scroll direction; horizontal gallery movement is excluded.
+  // No pending/hidden state: script failure and reduced motion keep all content readable.
+  (() => {
+    if (!('IntersectionObserver' in window)) return;
+    const items = document.querySelectorAll(
+      '.hero-names, .hero-promise, .hero-date, .hero-link, .hero-photo, ' +
+      '.invitation-photo, .invitation-letter > h2, .parents, .invitation blockquote, ' +
+      '.invitation-copy > p, .information-heading > *, .wedding-date, .venue > *, ' +
+      '.account-details, .attendance, .story-heading > *, .separate-stories > div, ' +
+      '.shared-story > time, .shared-story > h3, .shared-story > p, .story-photo, ' +
+      '.gallery-heading, .gallery-track, .gallery-hint, .footer > *'
+    );
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting || reducedMotion.matches || entry.target.contains(document.activeElement)) {
+          entry.target.classList.remove('fade-in');
+        } else {
+          entry.target.classList.add('fade-in');
+        }
+      }
+    }, {threshold: 0});
+    items.forEach((item) => {
+      observer.observe(item);
+      item.addEventListener('animationend', () => item.classList.remove('fade-in'));
+      // Keyboard navigation must never wait for an entrance to finish.
+      item.addEventListener('focusin', () => item.classList.remove('fade-in'));
+    });
+    reducedMotion.addEventListener('change', () => {
+      if (reducedMotion.matches) items.forEach((item) => item.classList.remove('fade-in'));
+    });
+  })();
+
   document.getElementById('copy-address')?.addEventListener('click', () => {
     void copy(document.getElementById('venue-address')?.textContent?.trim() ?? '');
   });
