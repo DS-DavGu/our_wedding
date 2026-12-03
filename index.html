@@ -42,7 +42,7 @@
     </section>
 
     <section class="invitation section" id="invitation" aria-labelledby="invitation-title">
-      <div class="invitation-photo"><img src="assets/AVC05055-600.webp" srcset="assets/AVC05055-600.webp 600w, assets/AVC05055.webp 1200w" sizes="(max-width: 600px) calc(100vw - 48px), 540px" width="1200" height="1800" loading="lazy" alt="햇살 아래 나란히 서서 서로에게 기대는 두 사람"></div>
+      <div class="invitation-photo"><img src="assets/AVC05055-600.webp" srcset="assets/AVC05055-600.webp 600w, assets/AVC05055.webp 1200w" sizes="(max-width: 600px) calc(100vw - 48px), (max-width: 900px) 600px, (max-width: 1440px) 43vw, 620px" width="1200" height="1800" loading="lazy" alt="햇살 아래 나란히 서서 서로에게 기대는 두 사람"></div>
       <div class="invitation-letter">
         <h2 id="invitation-title">소중한 분들을 초대합니다</h2>
         <div class="parents"><p>구본관 · 유관숙<span>의 장남</span><strong>구다빈</strong></p><p>김상교 · 김복순<span>의 차녀</span><strong>김보경</strong></p></div>
@@ -75,7 +75,7 @@
         <svg class="joining-lines" viewBox="0 0 600 180" preserveAspectRatio="none" aria-hidden="true"><path d="M150 0 V35 C150 130 300 60 300 180 M450 0 V35 C450 130 300 60 300 180"/></svg>
         <div class="shared-story"><span class="timeline-dot" aria-hidden="true"></span><time datetime="2022">2022</time><h3>북원교회에서 만났습니다</h3><p>주 안에서 시작된 우리의 만남.</p><div class="timeline-stem" aria-hidden="true"></div><span class="timeline-dot" aria-hidden="true"></span><time datetime="2027-04-10">2027. 04. 10.</time><h3>이제, 함께 걷습니다</h3><p>하나님이 짝지어 주신 두 사람,<br>평생의 여정을 함께합니다.</p></div>
       </div>
-      <div class="story-photo"><img src="assets/AVC05857-600.webp" srcset="assets/AVC05857-600.webp 600w, assets/AVC05857.webp 1800w" sizes="(max-width: 600px) 100vw, 1240px" width="1800" height="1200" loading="lazy" alt="넓은 들판에서 햇살을 받으며 함께하는 두 사람"></div>
+      <div class="story-photo"><img src="assets/photo-before-gallery-600.webp" srcset="assets/photo-before-gallery-600.webp 600w, assets/photo-before-gallery.webp 1440w" sizes="100vw" width="1440" height="1920" loading="lazy" alt="들판에서 서로에게 다가가 안기는 다빈과 보경의 네 장면"></div>
     </section>
 
     <section class="gallery-section section" id="gallery" aria-labelledby="gallery-title">
@@ -112,12 +112,13 @@
         <a class="gallery-item" href="assets/AVC06079.webp" aria-label="사진 29 크게 보기: 낙엽이 있는 돌계단 위의 두 사람"><img src="assets/AVC06079-600.webp" srcset="assets/AVC06079-600.webp 600w, assets/AVC06079.webp 1200w" sizes="(max-width: 600px) 75vw, (max-width: 900px) 43vw, 30vw" width="1200" height="1800" loading="lazy" decoding="async" alt="낙엽이 있는 돌계단 위의 두 사람"></a>
         <a class="gallery-item" href="assets/AVC06102.webp" aria-label="사진 30 크게 보기: 가을 나무 아래 계단에서 팔을 벌린 두 사람"><img src="assets/AVC06102-600.webp" srcset="assets/AVC06102-600.webp 600w, assets/AVC06102.webp 1200w" sizes="(max-width: 600px) 75vw, (max-width: 900px) 43vw, 30vw" width="1200" height="1800" loading="lazy" decoding="async" alt="가을 나무 아래 계단에서 팔을 벌린 두 사람"></a>
       </div>
+      <input class="gallery-scrollbar" id="gallery-scrollbar" type="range" min="0" max="1000" step="1" value="0" aria-label="사진첩 가로 스크롤" aria-controls="gallery-track" hidden>
       <p class="gallery-hint small">옆으로 넘겨보세요. 사진을 누르면 크게 볼 수 있어요.</p>
     </section>
   </main>
 
   <footer class="footer"><p class="footer-script" lang="en">United in Christ</p><p>다빈과 보경의 시작에 함께해 주셔서 감사합니다.</p><div><span>구다빈 &amp; 김보경</span><time datetime="2027-04-10">2027. 04. 10.</time></div></footer>
-  <dialog id="lightbox" aria-labelledby="lightbox-title"><div class="lightbox-toolbar"><h2 id="lightbox-title">우리의 순간들</h2><button class="button secondary" id="lightbox-close" type="button" autofocus>닫기</button></div><div class="lightbox-image-wrap"><img id="lightbox-image" alt=""></div><div class="lightbox-controls"><button class="button secondary" id="lightbox-prev" type="button">이전 사진</button><span id="lightbox-count" aria-live="polite" aria-atomic="true"></span><button class="button secondary" id="lightbox-next" type="button">다음 사진</button></div><p class="lightbox-status small" id="lightbox-status" role="status"></p></dialog>
+  <dialog id="lightbox" aria-labelledby="lightbox-title"><div class="lightbox-toolbar"><h2 id="lightbox-title">우리의 순간들</h2><button class="round-button lightbox-close" id="lightbox-close" type="button" aria-label="사진 크게 보기 닫기" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div class="lightbox-image-wrap"><img id="lightbox-image" alt=""></div><div class="lightbox-controls"><button class="button secondary" id="lightbox-prev" type="button">이전 사진</button><span id="lightbox-count" aria-live="polite" aria-atomic="true"></span><button class="button secondary" id="lightbox-next" type="button">다음 사진</button></div><p class="lightbox-status small" id="lightbox-status" role="status"></p></dialog>
   <div id="status" class="status" role="status" aria-atomic="true"></div>
   <noscript><p class="noscript">사진 크게 보기와 주소 복사는 JavaScript를 켜면 사용할 수 있습니다. 네이버 지도 링크와 사진 넘겨보기는 그대로 이용할 수 있습니다.</p></noscript>
 </body>

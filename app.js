@@ -151,6 +151,9 @@ const wedding = {
   const previous = /** @type {HTMLButtonElement} */ (document.getElementById('gallery-prev'));
   const next = /** @type {HTMLButtonElement} */ (document.getElementById('gallery-next'));
   const count = /** @type {HTMLElement} */ (document.getElementById('gallery-count'));
+  const scrollbar = /** @type {HTMLInputElement} */ (document.getElementById('gallery-scrollbar'));
+  scrollbar.hidden = false;
+  track.classList.add('has-scrollbar');
   let current = 0;
   let scrollFrame = 0;
 
@@ -162,12 +165,27 @@ const wedding = {
     previous.disabled = track.scrollLeft <= 2;
     next.disabled = atEnd;
     count.textContent = `${atEnd ? photos.length : current + 1} / ${photos.length}`;
+    const scrollableWidth = track.scrollWidth - track.clientWidth;
+    scrollbar.disabled = scrollableWidth <= 0;
+    scrollbar.value = String(scrollableWidth > 0 ? Math.round(track.scrollLeft / scrollableWidth * 1000) : 0);
+    scrollbar.setAttribute('aria-valuetext', count.textContent);
   };
   /** @param {number} direction */
   const moveGallery = (direction) => {
     const width = photos[0].getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap);
     track.scrollBy({left: direction * width, behavior: reducedMotion.matches ? 'instant' : 'smooth'});
   };
+  // The range, arrow buttons, touch gestures and keyboard share the same scroll state.
+  scrollbar.addEventListener('input', () => {
+    track.scrollLeft = Number(scrollbar.value) / 1000 * (track.scrollWidth - track.clientWidth);
+    updateGallery();
+  });
+  scrollbar.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      moveGallery(event.key === 'ArrowRight' ? 1 : -1);
+    }
+  });
   previous.addEventListener('click', () => moveGallery(-1));
   next.addEventListener('click', () => moveGallery(1));
   track.addEventListener('scroll', () => {
