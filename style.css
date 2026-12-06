@@ -320,18 +320,24 @@ strong {
 }
 
 .parents {
+  display:grid;
+  grid-template-columns:repeat(5,max-content);
+  justify-content:center;
+  column-gap:.35em;
+  text-align:left;
   margin:36px 0;
   font-size:17px;
 }
 
 .parents p {
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:12px;
+  display:grid;
+  grid-template-columns:subgrid;
+  grid-column:1 / -1;
+  align-items:baseline;
 }
 
-.parents span {
+.parents .relation {
+  margin-inline:.25em;
   font-size:14px;
   color:var(--muted);
 }
@@ -1041,9 +1047,6 @@ dialog .secondary:hover:not(:disabled) {
   .parents {
     font-size:14px;
   }
-  .parents p {
-    gap:8px;
-  }
   .parents strong {
     font-size:18px;
   }
@@ -1144,14 +1147,11 @@ dialog .secondary:hover:not(:disabled) {
     font-size:16px;
     margin:28px 0;
   }
-  .parents span {
+  .parents .relation {
     font-size:13px;
   }
   .parents strong {
     font-size:19px;
-  }
-  .parents p {
-    gap:10px;
   }
   .invitation-copy {
     font-size:16px;
