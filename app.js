@@ -3,7 +3,7 @@
 /**
  * 미정 정보를 이곳에 입력하면 해당 안내가 활성화됩니다.
  * GitHub Pages에는 서버가 없으므로 참석 응답은 외부 폼에서 수집합니다.
- * @type {{rsvpUrl: string, accounts: Array<{side: string, bank: string, holder: string, number: string}>, groomStory: string, brideStory: string, handwriting: {gif: string, still: string, duration: number}}}
+ * @type {{rsvpUrl: string, accounts: Array<{side: string, bank: string, holder: string, number: string}>, groomStory: string, brideStory: string}}
  */
 const wedding = {
   rsvpUrl: '',
@@ -13,15 +13,12 @@ const wedding = {
   ],
   groomStory: '각자의 자리에서 일하고,\n믿음 안에서 일상을 보내던 다빈.\n(예시 이야기)',
   brideStory: '하루하루를 성실하게 살아가며,\n같은 믿음의 길을 걷던 보경.\n(예시 이야기)',
-  handwriting: {gif: 'assets/handwriting.gif', still: 'assets/handwriting.png', duration: 3800},
 };
 
 (() => {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const handwriting = /** @type {HTMLImageElement} */ (document.getElementById('handwriting'));
   const status = /** @type {HTMLElement} */ (document.getElementById('status'));
   let statusTimer = 0;
-  let handwritingTimer = 0;
 
   /** @param {string} message */
   const announce = (message) => {
@@ -40,32 +37,39 @@ const wedding = {
     }
   };
 
-  // GIF는 실제 로드된 시점부터 한 번 재생하고 완성 이미지로 교체합니다.
-  // 모션 감소 설정에서는 GIF를 요청하지 않고 정지 이미지만 보여줍니다.
-  if (!reducedMotion.matches) {
-    const animation = new Image();
-    animation.onload = () => {
-      if (reducedMotion.matches) return;
-      handwriting.src = wedding.handwriting.gif;
-      handwritingTimer = window.setTimeout(() => {
-        handwriting.src = wedding.handwriting.still;
-      }, wedding.handwriting.duration);
+  // Mark the section at the reading edge, including direct links and manual scrolling.
+  (() => {
+    const header = document.querySelector('.header');
+    if (!header) return;
+    const links = Array.from(header.querySelectorAll('a')).filter(link => link.closest('nav'));
+    const sections = links.map(link => document.querySelector(link.hash));
+    let frame = 0;
+    let selected = -1;
+    const sync = () => {
+      frame = 0;
+      const edge = header.getBoundingClientRect().bottom + 20;
+      let active = 0;
+      sections.forEach((section, index) => {
+        if (section && section.getBoundingClientRect().top <= edge) active = index;
+      });
+      if (active === selected) return;
+      links[selected]?.removeAttribute('aria-current');
+      links[active].setAttribute('aria-current', 'location');
+      selected = active;
     };
-    animation.src = wedding.handwriting.gif;
-  }
-  reducedMotion.addEventListener('change', (event) => {
-    if (event.matches) {
-      window.clearTimeout(handwritingTimer);
-      handwriting.src = wedding.handwriting.still;
-    }
-  });
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(sync); };
+    window.addEventListener('scroll', schedule, {passive:true});
+    window.addEventListener('resize', schedule);
+    window.addEventListener('pageshow', schedule);
+    sync();
+  })();
 
   // Fade on entry from either scroll direction; horizontal gallery movement is excluded.
   // No pending/hidden state: script failure and reduced motion keep all content readable.
   (() => {
     if (!('IntersectionObserver' in window)) return;
     const items = document.querySelectorAll(
-      '.hero-names, .hero-promise, .hero-date, .hero-link, .hero-photo, ' +
+      '.hero-names, .hero-promise, .hero-date, .hero-photo, ' +
       '.invitation-photo, .invitation-letter > h2, .parents, .invitation blockquote, ' +
       '.invitation-copy > p, .information-heading > *, .wedding-date, .venue > *, ' +
       '.account-details, .attendance, .story-heading > *, .separate-stories > div, ' +
