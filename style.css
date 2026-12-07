@@ -1314,7 +1314,7 @@ dialog .secondary:hover:not(:disabled) {
   padding:0;
   background:var(--paper);
 }
-.intro::backdrop { background:var(--paper); }
+.intro::backdrop { background:transparent; }
 .intro button {
   display:grid;
   place-items:center;
