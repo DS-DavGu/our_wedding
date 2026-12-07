@@ -14,7 +14,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="preload" href="assets/gowun-batang.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=welcome-nav-4">
+  <link rel="stylesheet" href="style.css?v=welcome-fade-1">
   <script src="app.js?v=welcome-nav-3" defer></script>
 </head>
 <body>
@@ -28,10 +28,28 @@
       const motion = matchMedia('(prefers-reduced-motion: reduce)');
       if (!intro.showModal || motion.matches) return;
       const image = intro.querySelector('img');
-      const dismiss = () => { if (intro.open) intro.close(); };
+      /** @type {Animation | undefined} */
+      let fade;
+      const dismiss = () => {
+        if (!intro.open) return;
+        clearTimeout(timer);
+        if (motion.matches || !intro.animate) {
+          intro.close();
+          return;
+        }
+        if (fade) return;
+        fade = intro.animate([{opacity:1}, {opacity:0}], {
+          duration:1000, easing:'ease-in-out', fill:'forwards',
+        });
+        fade.onfinish = () => intro.close();
+      };
       intro.showModal();
       let timer = window.setTimeout(dismiss, 3500);
       intro.querySelector('button').addEventListener('click', dismiss);
+      intro.addEventListener('cancel', (event) => {
+        event.preventDefault();
+        dismiss();
+      });
       motion.addEventListener('change', dismiss);
       intro.addEventListener('close', () => {
         clearTimeout(timer);
@@ -39,7 +57,7 @@
       }, {once:true});
       image.onload = () => {
         clearTimeout(timer);
-        if (intro.open) timer = window.setTimeout(dismiss, 5400);
+        if (intro.open && !fade) timer = window.setTimeout(dismiss, 5400);
       };
       image.onerror = dismiss;
       image.src = 'assets/handwriting.gif?v=welcome-ko-1';
