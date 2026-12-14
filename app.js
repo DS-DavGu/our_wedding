@@ -11,8 +11,8 @@ const wedding = {
     {side: '신랑측 · 예시', bank: '은행명', holder: '구다빈', number: ''},
     {side: '신부측 · 예시', bank: '은행명', holder: '김보경', number: ''},
   ],
-  groomStory: '각자의 자리에서 일하고,\n믿음 안에서 일상을 보내던 다빈.\n(예시 이야기)',
-  brideStory: '하루하루를 성실하게 살아가며,\n같은 믿음의 길을 걷던 보경.\n(예시 이야기)',
+  groomStory: '원주에서 태어나 성인이 되기 전까지 쭉 원주토박이로 살았어요',
+  brideStory: '원주에서 태어나 잠시 온양에 다녀온 후 계속 원주에 있었어요',
 };
 
 (() => {
@@ -73,6 +73,8 @@ const wedding = {
       '.invitation-photo, .invitation-letter > h2, .parents, .invitation blockquote, ' +
       '.invitation-copy > p, .information-heading > *, .wedding-date, .venue > *, ' +
       '.account-details, .attendance, .story-heading > *, .separate-stories > div, ' +
+      '.branch-lines, .timeline-lines, .joining-lines, .timeline-dot, ' +
+      '.story-origin, .growing-up img, .meeting-photo, .together img, ' +
       '.shared-story > time, .shared-story > h3, .shared-story > p, .story-photo, ' +
       '.gallery-heading, .gallery-track, .gallery-hint, .footer > *'
     );
@@ -99,6 +101,12 @@ const wedding = {
   document.getElementById('copy-address')?.addEventListener('click', () => {
     void copy(document.getElementById('venue-address')?.textContent?.trim() ?? '');
   });
+
+  for (const photo of document.querySelectorAll('.timeline img')) {
+    if (photo instanceof HTMLImageElement) {
+      photo.style.setProperty('--tilt', `${5 + Math.random() * 4}deg`);
+    }
+  }
 
   for (const [id, story] of [['groom-story', wedding.groomStory], ['bride-story', wedding.brideStory]]) {
     if (story.trim()) {

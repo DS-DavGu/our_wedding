@@ -14,8 +14,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="preload" href="assets/gowun-batang.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=welcome-fade-1">
-  <script src="app.js?v=welcome-nav-3" defer></script>
+  <link rel="stylesheet" href="style.css?v=story-3">
+  <script src="app.js?v=story-3" defer></script>
 </head>
 <body>
   <dialog class="intro" id="intro" aria-label="손글씨 인사">
@@ -118,11 +118,68 @@
     </section>
 
     <section class="story" id="story" aria-labelledby="story-title">
-      <div class="story-heading"><h2 id="story-title">두 사람, 하나의 길</h2><p>각자의 일상에서, 같은 믿음 안으로.</p></div>
+      <div class="story-heading"><h2 id="story-title">두 사람, 한 주님</h2><p>각자의 일상에서 한 부르심 안으로</p></div>
       <div class="timeline">
-        <div class="separate-stories"><div><h3>다빈</h3><p id="groom-story">서로를 만나기 전,<br>각자의 자리에서.</p></div><div><h3>보경</h3><p id="bride-story">서로 다른 길을 걸어,<br>만남이 기다리는 곳으로.</p></div></div>
-        <svg class="joining-lines" viewBox="0 0 600 180" preserveAspectRatio="none" aria-hidden="true"><path d="M150 0 V35 C150 130 300 60 300 180 M450 0 V35 C450 130 300 60 300 180"/></svg>
-        <div class="shared-story"><span class="timeline-dot" aria-hidden="true"></span><time datetime="2022">2022</time><h3>북원교회에서 만났습니다</h3><p>주 안에서 시작된 우리의 만남.</p><div class="timeline-stem" aria-hidden="true"></div><span class="timeline-dot" aria-hidden="true"></span><time datetime="2027-04-10">2027. 04. 10.</time><h3>이제, 함께 걷습니다</h3><p>하나님이 짝지어 주신 두 사람,<br>평생의 여정을 함께합니다.</p></div>
+        <div class="story-origin">
+          <svg class="story-light" viewBox="0 0 180 140" aria-hidden="true">
+            <defs>
+              <radialGradient id="light-halo">
+                <stop stop-color="#fff5cd" stop-opacity=".5"/>
+                <stop offset=".45" stop-color="#ffe2a2" stop-opacity=".13"/>
+                <stop offset="1" stop-color="#ffe2a2" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <circle cx="90" cy="70" r="70" fill="url(#light-halo)"/>
+            <g fill="none" stroke="#f6dfa6" stroke-linecap="round">
+              <path d="M90 12v116M45 70h90M64 44l52 52M64 96l52-52"/>
+              <path opacity=".75" d="M81 48l-5-13m23 13 5-13m8 26 13-5m-13 23 13 5M99 92l5 13m-23-13-5 13m-8-26-13 5m13-23-13-5"/>
+            </g>
+            <path fill="#fffbe5" d="M90 17C87 65 85 67 50 70c35 3 37 5 40 53 3-48 5-50 40-53-35-3-37-5-40-53Z"/>
+            <path fill="#f9e4ad" d="M36 43l1.6 6.4L44 51l-6.4 1.6L36 59l-1.6-6.4L28 51l6.4-1.6ZM142 84l1.3 4.7L148 90l-4.7 1.3L142 96l-1.3-4.7L136 90l4.7-1.3Z"/>
+          </svg>
+          <p>하나님께서 창세 전에<br>우리 둘을 예정하셨어요</p>
+        </div>
+        <svg class="branch-lines" viewBox="0 0 600 180" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M300 0V45C300 116 150 62 150 180M300 45C300 116 450 62 450 180"/>
+        </svg>
+        <div class="separate-stories">
+          <div>
+            <h3><img src="assets/dabin-childhood.webp" width="278" height="660" loading="lazy" alt="선글라스를 쓴 어린 다빈">다빈</h3>
+            <time datetime="1994-03-04">1994. 03. 04.</time>
+            <p id="groom-story">원주에서 태어나 성인이 되기 전까지 쭉 원주토박이로 살았어요</p>
+          </div>
+          <div>
+            <h3><img src="assets/bokyeong-childhood.webp" width="458" height="660" loading="lazy" alt="양갈래 머리를 한 어린 보경">보경</h3>
+            <time datetime="1998-05-04">1998. 05. 04.</time>
+            <p id="bride-story">원주에서 태어나 잠시 온양에 다녀온 후 계속 원주에 있었어요</p>
+          </div>
+        </div>
+        <div class="growing-up">
+          <span class="timeline-lines" aria-hidden="true"></span>
+          <img src="assets/story-red-coat.webp" width="408" height="540" loading="lazy" alt="빨간 외투를 입은 어린 시절">
+          <img src="assets/story-green-shirt.webp" width="555" height="540" loading="lazy" alt="초록색 티셔츠를 입고 눈을 감은 모습">
+          <img src="assets/story-yellow-shirt.webp" width="345" height="540" loading="lazy" alt="노란 티셔츠를 입고 앉아 있는 모습">
+        </div>
+        <svg class="joining-lines" viewBox="0 0 600 180" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M150 0V35C150 130 300 60 300 180M450 0V35C450 130 300 60 300 180"/>
+        </svg>
+        <div class="shared-story">
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <time datetime="2022">2022</time>
+          <img class="meeting-photo" src="assets/story-2022.webp" width="720" height="535" loading="lazy" alt="나란히 머리를 맞댄 다빈과 보경">
+          <h3>북원교회에서 만났어요</h3>
+          <p>예수님이 우리를 만나게 해주셨어요</p>
+          <div class="together">
+            <span class="timeline-lines" aria-hidden="true"></span>
+            <img src="assets/story-together-1.webp" width="720" height="736" loading="lazy" alt="정장을 입고 함께 웃는 두 사람">
+            <img src="assets/story-together-2.webp" width="720" height="687" loading="lazy" alt="두 눈을 감고 웃는 다빈과 보경">
+            <img src="assets/story-together-3.webp" width="720" height="672" loading="lazy" alt="거울 앞에서 사진을 찍는 두 사람">
+          </div>
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <time datetime="2027-04-10">2027. 04. 10.</time>
+          <h3>이제 한 몸이 되어요</h3>
+          <p>하나님이 짝지어 주신 두 사람,<br>평생의 여정을 함께해요</p>
+        </div>
       </div>
       <div class="story-photo"><img src="assets/photo-before-gallery-600.webp" srcset="assets/photo-before-gallery-600.webp 600w, assets/photo-before-gallery.webp 1440w" sizes="100vw" width="1440" height="1920" loading="lazy" alt="들판에서 서로에게 다가가 안기는 다빈과 보경의 네 장면"></div>
     </section>
