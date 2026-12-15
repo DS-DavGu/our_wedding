@@ -613,8 +613,12 @@ details[open] .plus:after {
 .timeline img {
   width:auto;
   transform:rotate(calc(var(--direction,1) * var(--tilt,7deg)));
-  filter:drop-shadow(2px 0 white) drop-shadow(-2px 0 white)
+  filter:var(--cutout,) drop-shadow(2px 0 white) drop-shadow(-2px 0 white)
          drop-shadow(0 2px white) drop-shadow(0 -2px white);
+}
+
+.timeline .white-backdrop {
+  --cutout:url(#white-to-clear);
 }
 
 .separate-stories {
@@ -720,7 +724,7 @@ details[open] .plus:after {
 
 .growing-up {
   position:relative;
-  height:clamp(320px,58vw,450px);
+  height:clamp(380px,65vw,530px);
 }
 
 .timeline-lines {
@@ -735,23 +739,29 @@ details[open] .plus:after {
 
 .growing-up img {
   position:absolute;
-  height:38%;
-  top:25%;
-  left:75%;
+  height:32%;
+  top:23%;
+  left:78%;
   translate:-50%;
 }
 
 .growing-up img:nth-of-type(2) {
-  top:3%;
-  left:25%;
-  height:31%;
+  top:29%;
+  left:32%;
+  height:26%;
   --direction:-1;
 }
 
 .growing-up img:nth-of-type(3) {
-  top:50%;
-  left:27%;
-  height:47%;
+  top:61%;
+  left:20%;
+  height:38%;
+}
+
+.growing-up img:nth-of-type(4) {
+  top:-8%;
+  left:18%;
+  height:30%;
 }
 
 .branch-lines,.joining-lines {
@@ -811,7 +821,8 @@ details[open] .plus:after {
   display:flex;
   flex-direction:column;
   align-items:center;
-  margin-top:28px;
+  max-width:500px;
+  margin:28px auto 0;
   padding:clamp(36px,6vw,64px) 0;
 }
 
@@ -820,20 +831,27 @@ details[open] .plus:after {
 }
 
 .timeline .together img {
-  width:42%;
-  max-width:206px;
+  width:var(--size,36%);
   height:auto;
-  translate:-62%;
-  --direction:-1;
+  translate:-64%;
 }
 
-.together img:nth-of-type(2) {
-  translate:62%;
-  --direction:1;
+.together img:nth-of-type(odd) {
+  translate:66%;
 }
+
+.together img:nth-of-type(1) { --size:32%; --direction:.85; }
+.together img:nth-of-type(2) { --size:42%; --direction:-.6; }
+.together img:nth-of-type(3) { --size:37%; --direction:-.38; }
+.together img:nth-of-type(4) { --size:34%; --direction:1.1; }
+.together img:nth-of-type(5) { --size:31%; --direction:.45; }
+.together img:nth-of-type(6) { --size:40%; --direction:-.95; }
+.together img:nth-of-type(7) { --size:38%; --direction:.68; }
+.together img:nth-of-type(8) { --size:33%; --direction:-1.15; }
+.together img:nth-of-type(9) { --size:35%; --direction:-.5; }
 
 .together img+img {
-  margin-top:max(-54px,-10%);
+  margin-top:-10%;
 }
 
 .story-photo {

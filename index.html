@@ -14,7 +14,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="preload" href="assets/gowun-batang.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=story-3">
+  <link rel="stylesheet" href="style.css?v=story-5">
   <script src="app.js?v=story-3" defer></script>
 </head>
 <body>
@@ -123,6 +123,12 @@
         <div class="story-origin">
           <svg class="story-light" viewBox="0 0 180 140" aria-hidden="true">
             <defs>
+              <filter id="white-to-clear" color-interpolation-filters="sRGB">
+                <feColorMatrix values="1 0 0 0 0
+                                       0 1 0 0 0
+                                       0 0 1 0 0
+                                       -12 -12 -12 36 0"/>
+              </filter>
               <radialGradient id="light-halo">
                 <stop stop-color="#fff5cd" stop-opacity=".5"/>
                 <stop offset=".45" stop-color="#ffe2a2" stop-opacity=".13"/>
@@ -159,6 +165,7 @@
           <img src="assets/story-red-coat.webp" width="408" height="540" loading="lazy" alt="빨간 외투를 입은 어린 시절">
           <img src="assets/story-green-shirt.webp" width="555" height="540" loading="lazy" alt="초록색 티셔츠를 입고 눈을 감은 모습">
           <img src="assets/story-yellow-shirt.webp" width="345" height="540" loading="lazy" alt="노란 티셔츠를 입고 앉아 있는 모습">
+          <img class="white-backdrop" src="assets/story-tracksuit.webp" width="331" height="440" loading="lazy" alt="노란 운동복을 입고 앉아 있는 어린 다빈">
         </div>
         <svg class="joining-lines" viewBox="0 0 600 180" preserveAspectRatio="none" aria-hidden="true">
           <path d="M150 0V35C150 130 300 60 300 180M450 0V35C450 130 300 60 300 180"/>
@@ -171,9 +178,15 @@
           <p>예수님이 우리를 만나게 해주셨어요</p>
           <div class="together">
             <span class="timeline-lines" aria-hidden="true"></span>
+            <img class="white-backdrop" src="assets/story-together-4.webp" width="469" height="560" loading="lazy" alt="엄지를 든 보경과 옆에 선 다빈">
+            <img src="assets/story-together-6.webp" width="660" height="405" loading="lazy" alt="다빈 옆에서 손으로 브이를 그리는 보경">
             <img src="assets/story-together-1.webp" width="720" height="736" loading="lazy" alt="정장을 입고 함께 웃는 두 사람">
             <img src="assets/story-together-2.webp" width="720" height="687" loading="lazy" alt="두 눈을 감고 웃는 다빈과 보경">
+            <img src="assets/story-together-7.webp" width="560" height="560" loading="lazy" alt="다빈의 팔을 감싸고 나란히 앉은 보경">
+            <img src="assets/story-together-8.webp" width="560" height="560" loading="lazy" alt="니트를 입고 머리를 맞댄 보경과 다빈">
             <img src="assets/story-together-3.webp" width="720" height="672" loading="lazy" alt="거울 앞에서 사진을 찍는 두 사람">
+            <img src="assets/story-together-9.webp" width="560" height="560" loading="lazy" alt="눈을 동그랗게 뜨고 장난스러운 표정을 지은 두 사람">
+            <img class="white-backdrop" src="assets/story-together-5.webp" width="493" height="560" loading="lazy" alt="어깨를 나란히 하고 찍은 두 사람의 셀카">
           </div>
           <span class="timeline-dot" aria-hidden="true"></span>
           <time datetime="2027-04-10">2027. 04. 10.</time>
