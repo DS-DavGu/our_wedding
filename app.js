@@ -6,13 +6,13 @@
  * @type {{rsvpUrl: string, accounts: Array<{side: string, bank: string, holder: string, number: string}>, groomStory: string, brideStory: string}}
  */
 const wedding = {
-  rsvpUrl: '',
+  rsvpUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSfNRnq7P_UMV5d1HPYk2lAiYqgANuxuf_Uzgboj37nauYAdqA/viewform?usp=header',
   accounts: [
     {side: '신랑측 · 예시', bank: '은행명', holder: '구다빈', number: ''},
     {side: '신부측 · 예시', bank: '은행명', holder: '김보경', number: ''},
   ],
   groomStory: '원주에서 태어나 성인이 되기 전까지 쭉 원주토박이로 살았어요',
-  brideStory: '원주에서 태어나 잠시 온양에 다녀온 후 계속 원주에 있었어요',
+  brideStory: '원주에서 태어나 잠시 아산에 다녀온 후 계속 원주에 있었어요',
 };
 
 (() => {

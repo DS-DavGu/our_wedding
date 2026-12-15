@@ -274,15 +274,9 @@ strong {
 
 .hero-photo {
   width:100%;
-  max-width:580px;
+  max-width:503px;
   justify-self:end;
   overflow:hidden;
-}
-
-.hero-photo img {
-  aspect-ratio:2/3;
-  object-fit:cover;
-  max-height:740px;
 }
 
 .section {
@@ -818,12 +812,11 @@ details[open] .plus:after {
 
 .together {
   position:relative;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  max-width:500px;
-  margin:28px auto 0;
-  padding:clamp(36px,6vw,64px) 0;
+  left:50%;
+  translate:-50%;
+  width:min(90vw,1080px);
+  aspect-ratio:6/5;
+  margin-top:28px;
 }
 
 .together .timeline-lines {
@@ -831,27 +824,35 @@ details[open] .plus:after {
 }
 
 .timeline .together img {
-  width:var(--size,36%);
-  height:auto;
-  translate:-64%;
+  position:absolute;
+  left:var(--x);
+  top:var(--y);
+  width:var(--size);
+  translate:-50% -50%;
 }
 
-.together img:nth-of-type(odd) {
-  translate:66%;
-}
+/* Photo centers within the collage, independent of each cutout's aspect ratio. */
+.together img:nth-of-type(1) { --x:64%; --y:18%; --size:18%; --direction:.85; }
+.together img:nth-of-type(2) { --x:23%; --y:15%; --size:25%; --direction:-.6; }
+.together img:nth-of-type(3) { --x:88%; --y:34%; --size:19%; --direction:-.38; }
+.together img:nth-of-type(4) { --x:11%; --y:50%; --size:17%; --direction:1.1; }
+.together img:nth-of-type(5) { --x:60%; --y:51%; --size:16%; --direction:.45; }
+.together img:nth-of-type(6) { --x:35%; --y:42%; --size:21%; --direction:-.95; }
+.together img:nth-of-type(7) { --x:83%; --y:77%; --size:23%; --direction:.68; }
+.together img:nth-of-type(8) { --x:17%; --y:78%; --size:20%; --direction:-1.15; }
+.together img:nth-of-type(9) { --x:48%; --y:81%; --size:18%; --direction:-.5; }
 
-.together img:nth-of-type(1) { --size:32%; --direction:.85; }
-.together img:nth-of-type(2) { --size:42%; --direction:-.6; }
-.together img:nth-of-type(3) { --size:37%; --direction:-.38; }
-.together img:nth-of-type(4) { --size:34%; --direction:1.1; }
-.together img:nth-of-type(5) { --size:31%; --direction:.45; }
-.together img:nth-of-type(6) { --size:40%; --direction:-.95; }
-.together img:nth-of-type(7) { --size:38%; --direction:.68; }
-.together img:nth-of-type(8) { --size:33%; --direction:-1.15; }
-.together img:nth-of-type(9) { --size:35%; --direction:-.5; }
-
-.together img+img {
-  margin-top:-10%;
+@media(max-width:700px) {
+  .together { width:min(92vw,520px); aspect-ratio:1/2; }
+  .together img:nth-of-type(1) { --x:70%; --y:11%; --size:28%; }
+  .together img:nth-of-type(2) { --x:23%; --y:15%; --size:40%; }
+  .together img:nth-of-type(3) { --x:81%; --y:30%; --size:31%; }
+  .together img:nth-of-type(4) { --x:27%; --y:33%; --size:30%; }
+  .together img:nth-of-type(5) { --x:54%; --y:49%; --size:25%; }
+  .together img:nth-of-type(6) { --x:19%; --y:55%; --size:32%; }
+  .together img:nth-of-type(7) { --x:78%; --y:67%; --size:36%; }
+  .together img:nth-of-type(8) { --x:31%; --y:75%; --size:30%; }
+  .together img:nth-of-type(9) { --x:69%; --y:89%; --size:26%; }
 }
 
 .story-photo {
@@ -1304,10 +1305,6 @@ dialog .secondary:hover:not(:disabled) {
     order:1;
     max-width:390px;
     width:100%;
-  }
-  .hero-photo img {
-    aspect-ratio:4/5;
-    object-position:center 45%;
   }
   .hero-names {
     order:2;
