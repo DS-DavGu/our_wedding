@@ -758,6 +758,13 @@ details[open] .plus:after {
   height:30%;
 }
 
+.growing-up img:nth-of-type(5) {
+  top:62%;
+  left:max(65%,190px);
+  height:35%;
+  --direction:-.85;
+}
+
 .branch-lines,.joining-lines {
   display:block;
   width:100%;
