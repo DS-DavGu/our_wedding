@@ -1526,6 +1526,22 @@ dialog .secondary:hover:not(:disabled) {
 .intro img { width:min(82vw,520px); max-height:75dvh; object-fit:contain; }
 .intro button:active { transform:none; }
 
+@media screen and (prefers-color-scheme:dark) {
+  .intro img,.handwriting {
+    filter:grayscale(1) invert(1);
+  }
+  .intro[open],.hero {
+    background:var(--green);
+    color:var(--on-green);
+  }
+  .hero .ampersand {
+    color:var(--sage);
+  }
+  .invitation {
+    --section-from:var(--green);
+  }
+}
+
 .information-heading h2 { font-size:clamp(30px,3.4vw,46px); }
 .information-heading p { font-size:clamp(15px,1.4vw,18px); }
 .date-numbers { font-size:clamp(62px,7vw,90px); }
